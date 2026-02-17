@@ -16,11 +16,21 @@ function checkElementInPossibleMoves(targetElement){
     return doesExist;
 }
 
+function deletePreviousNodeFromNodes(nodeArray){
+    for(let i = 0; i < nodeArray.length; i++){
+        delete nodeArray[i].previousNode;
+    }
+    return nodeArray;
+}
+
 function getAllPossibleMoves(arrayOfOriginCoordinates){
     let originRow = arrayOfOriginCoordinates[0];
     let originCollumn = arrayOfOriginCoordinates[1];
     possibleMoves = [];
     for(let i = originRow - 2; i <= originRow + 2; i++){
+        if(i < 0 || i > 7){
+            continue;
+        }
         if(i === originRow){
             continue;
         } else if(i === originRow - 2){
@@ -91,6 +101,9 @@ function getAllPossibleMoves(arrayOfOriginCoordinates){
 }
 
 function knightMoves(arrayOfOriginCoordinates, arrayOfDestinationCoordinates){
+    let goalFound = false;
+    let goalNode;
+    const shortestPathToTheGoal = [];
     queue.push(arrayOfOriginCoordinates);
     previouslyVisited.push(arrayOfOriginCoordinates);
     mainLoop:
@@ -99,6 +112,7 @@ function knightMoves(arrayOfOriginCoordinates, arrayOfDestinationCoordinates){
         for(let i = 0; i < copyOfQueue.length; i++){
             getAllPossibleMoves(copyOfQueue[i]);
             if(checkElementInPossibleMoves(arrayOfDestinationCoordinates)){
+                goalFound = true;
                 break mainLoop;
             } else{
                 previouslyVisited = previouslyVisited.concat(possibleMoves);
@@ -107,12 +121,20 @@ function knightMoves(arrayOfOriginCoordinates, arrayOfDestinationCoordinates){
             queue.shift();
         }
     }
+    if(goalFound){
+        goalNode = possibleMoves.find((element)=>{
+            return JSON.stringify(arrayOfDestinationCoordinates) === JSON.stringify(element);
+        });
+        shortestPathToTheGoal.push(goalNode);
+        let previousNode = goalNode.previousNode;
+        while(previousNode !== arrayOfOriginCoordinates){
+            shortestPathToTheGoal.push(previousNode);
+            previousNode = previousNode.previousNode;
+        }
+        shortestPathToTheGoal.push(previousNode);
+    }
     
-    
-    
-    
-    console.log(possibleMoves);
-    console.log(queue);
-    console.log(previouslyVisited);
+    console.log(arrayOfOriginCoordinates,arrayOfDestinationCoordinates);
+    return deletePreviousNodeFromNodes(shortestPathToTheGoal).reverse();
 }
-knightMoves([3,3],[7,7]);
+console.log(knightMoves([0,0],[3,3]));
