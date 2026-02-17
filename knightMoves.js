@@ -103,7 +103,7 @@ function getAllPossibleMoves(arrayOfOriginCoordinates){
 function knightMoves(arrayOfOriginCoordinates, arrayOfDestinationCoordinates){
     let goalFound = false;
     let goalNode;
-    const shortestPathToTheGoal = [];
+    let shortestPathToTheGoal = [];
     queue.push(arrayOfOriginCoordinates);
     previouslyVisited.push(arrayOfOriginCoordinates);
     mainLoop:
@@ -133,8 +133,12 @@ function knightMoves(arrayOfOriginCoordinates, arrayOfDestinationCoordinates){
         }
         shortestPathToTheGoal.push(previousNode);
     }
+    shortestPathToTheGoal = deletePreviousNodeFromNodes(shortestPathToTheGoal).reverse();
+    console.log(`You made it in ${shortestPathToTheGoal.length - 1} moves! Here's your path:`);
+    for(let i = 0; i < shortestPathToTheGoal.length; i++){
+        console.log(shortestPathToTheGoal[i]);
+    }
     
-    console.log(arrayOfOriginCoordinates,arrayOfDestinationCoordinates);
-    return deletePreviousNodeFromNodes(shortestPathToTheGoal).reverse();
+    return;
 }
-console.log(knightMoves([0,0],[3,3]));
+console.log(knightMoves([3,3],[4,3]));
